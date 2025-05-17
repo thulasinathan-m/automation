@@ -1,0 +1,7 @@
+context | username | password | validateStatus | validateErrorMessage
+Empty user | | | Login Failed | Username is required
+Empty password | dummy_user | | Login Failed | Password is required
+Invalid user | dummy_user | secret_sauce | Login Failed | Username and password do not match any user in this service
+Standard user | standard_user | secret_sauce | Login Passed |
+Locked out user | locked_out_user | secret_sauce | Login Failed | Sorry, this user has been locked out
+Problem user | problem_user | secret_sauce | Login Passed |
