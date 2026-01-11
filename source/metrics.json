@@ -1,0 +1,414 @@
+{
+    "trends": {
+        "builds": [
+            {
+                "date": "2025-12-24",
+                "buildNum": 1000,
+                "passRate": 98.5,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 720000
+            },
+            {
+                "date": "2025-12-24",
+                "buildNum": 999,
+                "passRate": 97.2,
+                "flakyCount": 3,
+                "consistentFailCount": 1,
+                "duration": 710000
+            },
+            {
+                "date": "2025-12-24",
+                "buildNum": 998,
+                "passRate": 99.0,
+                "flakyCount": 1,
+                "consistentFailCount": 0,
+                "duration": 690000
+            },
+            {
+                "date": "2025-12-23",
+                "buildNum": 997,
+                "passRate": 96.5,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 750000
+            },
+            {
+                "date": "2025-12-23",
+                "buildNum": 996,
+                "passRate": 98.0,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 700000
+            },
+            {
+                "date": "2025-12-23",
+                "buildNum": 995,
+                "passRate": 95.5,
+                "flakyCount": 5,
+                "consistentFailCount": 3,
+                "duration": 780000
+            },
+            {
+                "date": "2025-12-22",
+                "buildNum": 994,
+                "passRate": 99.2,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 680000
+            },
+            {
+                "date": "2025-12-22",
+                "buildNum": 993,
+                "passRate": 98.8,
+                "flakyCount": 1,
+                "consistentFailCount": 0,
+                "duration": 695000
+            },
+            {
+                "date": "2025-12-21",
+                "buildNum": 992,
+                "passRate": 97.5,
+                "flakyCount": 3,
+                "consistentFailCount": 1,
+                "duration": 715000
+            },
+            {
+                "date": "2025-12-21",
+                "buildNum": 991,
+                "passRate": 96.0,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 740000
+            },
+            {
+                "date": "2025-12-20",
+                "buildNum": 990,
+                "passRate": 98.5,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 705000
+            },
+            {
+                "date": "2025-12-20",
+                "buildNum": 989,
+                "passRate": 99.5,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 670000
+            },
+            {
+                "date": "2025-12-19",
+                "buildNum": 988,
+                "passRate": 95.0,
+                "flakyCount": 6,
+                "consistentFailCount": 3,
+                "duration": 800000
+            },
+            {
+                "date": "2025-12-19",
+                "buildNum": 987,
+                "passRate": 97.0,
+                "flakyCount": 3,
+                "consistentFailCount": 2,
+                "duration": 730000
+            },
+            {
+                "date": "2025-12-18",
+                "buildNum": 986,
+                "passRate": 98.2,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 710000
+            },
+            {
+                "date": "2025-12-18",
+                "buildNum": 985,
+                "passRate": 96.5,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 750000
+            },
+            {
+                "date": "2025-12-18",
+                "buildNum": 984,
+                "passRate": 98.0,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 700000
+            },
+            {
+                "date": "2025-12-17",
+                "buildNum": 983,
+                "passRate": 95.5,
+                "flakyCount": 5,
+                "consistentFailCount": 3,
+                "duration": 780000
+            },
+            {
+                "date": "2025-12-13",
+                "buildNum": 982,
+                "passRate": 99.2,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 680000
+            },
+            {
+                "date": "2025-12-12",
+                "buildNum": 981,
+                "passRate": 98.8,
+                "flakyCount": 1,
+                "consistentFailCount": 0,
+                "duration": 695000
+            },
+            {
+                "date": "2025-12-11",
+                "buildNum": 980,
+                "passRate": 97.5,
+                "flakyCount": 3,
+                "consistentFailCount": 1,
+                "duration": 715000
+            },
+            {
+                "date": "2025-12-11",
+                "buildNum": 979,
+                "passRate": 96.0,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 740000
+            },
+            {
+                "date": "2025-12-11",
+                "buildNum": 978,
+                "passRate": 98.5,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 705000
+            },
+            {
+                "date": "2025-12-09",
+                "buildNum": 977,
+                "passRate": 99.5,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 670000
+            },
+            {
+                "date": "2025-12-07",
+                "buildNum": 976,
+                "passRate": 95.0,
+                "flakyCount": 6,
+                "consistentFailCount": 3,
+                "duration": 800000
+            },
+            {
+                "date": "2025-12-05",
+                "buildNum": 975,
+                "passRate": 97.0,
+                "flakyCount": 3,
+                "consistentFailCount": 2,
+                "duration": 730000
+            },
+            {
+                "date": "2025-12-05",
+                "buildNum": 974,
+                "passRate": 98.2,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 710000
+            },
+            {
+                "date": "2025-12-05",
+                "buildNum": 973,
+                "passRate": 96.5,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 750000
+            },
+            {
+                "date": "2025-12-04",
+                "buildNum": 972,
+                "passRate": 98.0,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 700000
+            },
+            {
+                "date": "2025-12-03",
+                "buildNum": 971,
+                "passRate": 95.5,
+                "flakyCount": 5,
+                "consistentFailCount": 3,
+                "duration": 780000
+            },
+            {
+                "date": "2025-12-02",
+                "buildNum": 970,
+                "passRate": 99.2,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 680000
+            },
+            {
+                "date": "2025-12-01",
+                "buildNum": 969,
+                "passRate": 98.8,
+                "flakyCount": 1,
+                "consistentFailCount": 0,
+                "duration": 695000
+            },
+            {
+                "date": "2025-11-30",
+                "buildNum": 968,
+                "passRate": 97.5,
+                "flakyCount": 3,
+                "consistentFailCount": 1,
+                "duration": 715000
+            },
+            {
+                "date": "2025-11-30",
+                "buildNum": 967,
+                "passRate": 96.0,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 740000
+            },
+            {
+                "date": "2025-11-28",
+                "buildNum": 966,
+                "passRate": 98.5,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 705000
+            },
+            {
+                "date": "2025-11-28",
+                "buildNum": 965,
+                "passRate": 99.5,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 670000
+            },
+            {
+                "date": "2025-11-28",
+                "buildNum": 964,
+                "passRate": 95.0,
+                "flakyCount": 6,
+                "consistentFailCount": 3,
+                "duration": 800000
+            },
+            {
+                "date": "2025-11-27",
+                "buildNum": 963,
+                "passRate": 97.0,
+                "flakyCount": 3,
+                "consistentFailCount": 2,
+                "duration": 730000
+            },
+            {
+                "date": "2025-11-27",
+                "buildNum": 962,
+                "passRate": 98.2,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 710000
+            },
+            {
+                "date": "2025-11-25",
+                "buildNum": 961,
+                "passRate": 96.5,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 750000
+            },
+            {
+                "date": "2025-11-23",
+                "buildNum": 960,
+                "passRate": 98.0,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 700000
+            },
+            {
+                "date": "2025-11-22",
+                "buildNum": 959,
+                "passRate": 95.5,
+                "flakyCount": 5,
+                "consistentFailCount": 3,
+                "duration": 780000
+            },
+            {
+                "date": "2025-11-22",
+                "buildNum": 958,
+                "passRate": 99.2,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 680000
+            },
+            {
+                "date": "2025-11-21",
+                "buildNum": 957,
+                "passRate": 98.8,
+                "flakyCount": 1,
+                "consistentFailCount": 0,
+                "duration": 695000
+            },
+            {
+                "date": "2025-11-21",
+                "buildNum": 956,
+                "passRate": 97.5,
+                "flakyCount": 3,
+                "consistentFailCount": 1,
+                "duration": 715000
+            },
+            {
+                "date": "2025-11-21",
+                "buildNum": 955,
+                "passRate": 96.0,
+                "flakyCount": 4,
+                "consistentFailCount": 2,
+                "duration": 740000
+            },
+            {
+                "date": "2025-11-21",
+                "buildNum": 954,
+                "passRate": 98.5,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 705000
+            },
+            {
+                "date": "2025-11-20",
+                "buildNum": 953,
+                "passRate": 99.5,
+                "flakyCount": 0,
+                "consistentFailCount": 0,
+                "duration": 670000
+            },
+            {
+                "date": "2025-11-19",
+                "buildNum": 952,
+                "passRate": 95.0,
+                "flakyCount": 6,
+                "consistentFailCount": 3,
+                "duration": 800000
+            },
+            {
+                "date": "2025-11-19",
+                "buildNum": 951,
+                "passRate": 97.0,
+                "flakyCount": 3,
+                "consistentFailCount": 2,
+                "duration": 730000
+            },
+            {
+                "date": "2025-11-19",
+                "buildNum": 950,
+                "passRate": 98.2,
+                "flakyCount": 2,
+                "consistentFailCount": 1,
+                "duration": 710000
+            }
+        ]
+    }
+}

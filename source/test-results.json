@@ -1,0 +1,1108 @@
+{
+    "summary": {
+        "total": 1250,
+        "passed": 1180,
+        "failed": 45,
+        "skipped": 25,
+        "duration": 450000,
+        "timestamp": "2025-12-28T08:00:00Z"
+    },
+    "suites": [
+        {
+            "name": "Authentication",
+            "total": 50,
+            "passed": 48,
+            "failed": 2,
+            "duration": 12000
+        },
+        {
+            "name": "Checkout",
+            "total": 120,
+            "passed": 115,
+            "failed": 5,
+            "duration": 45000,
+            "rerun_stats": {
+                "count": 12,
+                "success_rate": 80
+            }
+        }
+    ],
+    "tests": [
+        {
+            "id": "T1001",
+            "name": "VerifyPaymentGateway_Stripe",
+            "suite": "Checkout",
+            "status": "failed",
+            "failStep": "Payment Confirmation",
+            "error": "Timeout waiting for payment callback",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 5000,
+            "rerun": 1,
+            "steps": {
+                "total": 8,
+                "passed": 7,
+                "failed": 1
+            }
+        },
+        {
+            "id": "T1002",
+            "name": "VerifyInventoryUpdate",
+            "suite": "Inventory",
+            "status": "failed",
+            "failStep": "Update Stock",
+            "error": "Database lock timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": "Deadlock found when trying to get lock; try restarting transaction",
+            "duration": 2000,
+            "rerun": 3,
+            "steps": {
+                "total": 12,
+                "passed": 10,
+                "failed": 2
+            }
+        },
+        {
+            "id": "T2001",
+            "name": "LoadUserProfile",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 100
+        },
+        {
+            "id": "T2002",
+            "name": "LoadOrderHistory",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 150
+        },
+        {
+            "id": "T2003",
+            "name": "LoadWishlist",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 120
+        },
+        {
+            "id": "T3001",
+            "name": "ClickSubmitButton",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3000
+        },
+        {
+            "id": "T3002",
+            "name": "SubmitFeedback",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3100
+        },
+        {
+            "id": "T4001",
+            "name": "ProcessRefund",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Refund Logic",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-11-01",
+            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
+            "duration": 1500
+        },
+        {
+            "id": "T4002",
+            "name": "GenerateReport",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Export PDF",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-25",
+            "appError": "OutOfMemoryError: Java heap space",
+            "duration": 45000
+        },
+        {
+            "id": "T5001",
+            "name": "LegacySync",
+            "suite": "Legacy",
+            "status": "failed",
+            "failStep": "Sync",
+            "error": "Timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-01-15",
+            "appError": null,
+            "duration": 10000,
+            "history": [
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "995",
+                    "date": "2025-12-21",
+                    "status": "failed"
+                },
+                {
+                    "build": "990",
+                    "date": "2025-12-15",
+                    "status": "passed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T1001",
+            "name": "VerifyPaymentGateway_Stripe",
+            "suite": "Checkout",
+            "status": "failed",
+            "failStep": "Payment Confirmation",
+            "error": "Timeout waiting for payment callback",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 5000,
+            "rerun": 1,
+            "steps": {
+                "total": 8,
+                "passed": 7,
+                "failed": 1
+            }
+        },
+        {
+            "id": "T1002",
+            "name": "VerifyInventoryUpdate",
+            "suite": "Inventory",
+            "status": "failed",
+            "failStep": "Update Stock",
+            "error": "Database lock timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": "Deadlock found when trying to get lock; try restarting transaction",
+            "duration": 2000,
+            "rerun": 3,
+            "steps": {
+                "total": 12,
+                "passed": 10,
+                "failed": 2
+            }
+        },
+        {
+            "id": "T2001",
+            "name": "LoadUserProfile",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 100
+        },
+        {
+            "id": "T2002",
+            "name": "LoadOrderHistory",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 150
+        },
+        {
+            "id": "T2003",
+            "name": "LoadWishlist",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 120
+        },
+        {
+            "id": "T3001",
+            "name": "ClickSubmitButton",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3000
+        },
+        {
+            "id": "T3002",
+            "name": "SubmitFeedback",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3100
+        },
+        {
+            "id": "T4001",
+            "name": "ProcessRefund",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Refund Logic",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-11-01",
+            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
+            "duration": 1500
+        },
+        {
+            "id": "T4002",
+            "name": "GenerateReport",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Export PDF",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-25",
+            "appError": "OutOfMemoryError: Java heap space",
+            "duration": 45000
+        },
+        {
+            "id": "T5001",
+            "name": "LegacySync",
+            "suite": "Legacy",
+            "status": "failed",
+            "failStep": "Sync",
+            "error": "Timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-01-15",
+            "appError": null,
+            "duration": 10000,
+            "history": [
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "995",
+                    "date": "2025-12-21",
+                    "status": "failed"
+                },
+                {
+                    "build": "990",
+                    "date": "2025-12-15",
+                    "status": "passed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T1001",
+            "name": "VerifyPaymentGateway_Stripe",
+            "suite": "Checkout",
+            "status": "failed",
+            "failStep": "Payment Confirmation",
+            "error": "Timeout waiting for payment callback",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 5000,
+            "rerun": 1,
+            "steps": {
+                "total": 8,
+                "passed": 7,
+                "failed": 1
+            }
+        },
+        {
+            "id": "T1002",
+            "name": "VerifyInventoryUpdate",
+            "suite": "Inventory",
+            "status": "failed",
+            "failStep": "Update Stock",
+            "error": "Database lock timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": "Deadlock found when trying to get lock; try restarting transaction",
+            "duration": 2000,
+            "rerun": 3,
+            "steps": {
+                "total": 12,
+                "passed": 10,
+                "failed": 2
+            }
+        },
+        {
+            "id": "T2001",
+            "name": "LoadUserProfile",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 100
+        },
+        {
+            "id": "T2002",
+            "name": "LoadOrderHistory",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 150
+        },
+        {
+            "id": "T2003",
+            "name": "LoadWishlist",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 120
+        },
+        {
+            "id": "T3001",
+            "name": "ClickSubmitButton",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3000
+        },
+        {
+            "id": "T3002",
+            "name": "SubmitFeedback",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3100
+        },
+        {
+            "id": "T4001",
+            "name": "ProcessRefund",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Refund Logic",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-11-01",
+            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
+            "duration": 1500
+        },
+        {
+            "id": "T4002",
+            "name": "GenerateReport",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Export PDF",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-25",
+            "appError": "OutOfMemoryError: Java heap space",
+            "duration": 45000
+        },
+        {
+            "id": "T5001",
+            "name": "LegacySync",
+            "suite": "Legacy",
+            "status": "failed",
+            "failStep": "Sync",
+            "error": "Timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-01-15",
+            "appError": null,
+            "duration": 10000,
+            "history": [
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "995",
+                    "date": "2025-12-21",
+                    "status": "failed"
+                },
+                {
+                    "build": "990",
+                    "date": "2025-12-15",
+                    "status": "passed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T1001",
+            "name": "VerifyPaymentGateway_Stripe",
+            "suite": "Checkout",
+            "status": "failed",
+            "failStep": "Payment Confirmation",
+            "error": "Timeout waiting for payment callback",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 5000,
+            "rerun": 1,
+            "steps": {
+                "total": 8,
+                "passed": 7,
+                "failed": 1
+            }
+        },
+        {
+            "id": "T1002",
+            "name": "VerifyInventoryUpdate",
+            "suite": "Inventory",
+            "status": "failed",
+            "failStep": "Update Stock",
+            "error": "Database lock timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": "Deadlock found when trying to get lock; try restarting transaction",
+            "duration": 2000,
+            "rerun": 3,
+            "steps": {
+                "total": 12,
+                "passed": 10,
+                "failed": 2
+            }
+        },
+        {
+            "id": "T2001",
+            "name": "LoadUserProfile",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 100
+        },
+        {
+            "id": "T2002",
+            "name": "LoadOrderHistory",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 150
+        },
+        {
+            "id": "T2003",
+            "name": "LoadWishlist",
+            "suite": "User",
+            "status": "failed",
+            "failStep": "API Call",
+            "error": "Network Error: 503 Service Unavailable",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": null,
+            "duration": 120
+        },
+        {
+            "id": "T3001",
+            "name": "ClickSubmitButton",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3000
+        },
+        {
+            "id": "T3002",
+            "name": "SubmitFeedback",
+            "suite": "Forms",
+            "status": "failed",
+            "failStep": "Click Action",
+            "error": "Element '#submit-btn' not found",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-28",
+            "appError": null,
+            "duration": 3100
+        },
+        {
+            "id": "T4001",
+            "name": "ProcessRefund",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Refund Logic",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-11-01",
+            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
+            "duration": 1500
+        },
+        {
+            "id": "T4002",
+            "name": "GenerateReport",
+            "suite": "Admin",
+            "status": "failed",
+            "failStep": "Export PDF",
+            "error": "Internal Server Error",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-25",
+            "appError": "OutOfMemoryError: Java heap space",
+            "duration": 45000
+        },
+        {
+            "id": "T5001",
+            "name": "LegacySync",
+            "suite": "Legacy",
+            "status": "failed",
+            "failStep": "Sync",
+            "error": "Timeout",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-01-15",
+            "appError": null,
+            "duration": 10000,
+            "history": [
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "995",
+                    "date": "2025-12-21",
+                    "status": "failed"
+                },
+                {
+                    "build": "990",
+                    "date": "2025-12-15",
+                    "status": "passed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5002",
+            "name": "IE11Compatibility",
+            "suite": "Browsers",
+            "status": "failed",
+            "failStep": "Render",
+            "error": "CSS Grid not supported",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-06-01",
+            "appError": null,
+            "duration": 500,
+            "rerun": 2,
+            "steps": {
+                "total": 5,
+                "passed": 2,
+                "failed": 3
+            },
+            "history": [
+                {
+                    "build": "999",
+                    "date": "2025-12-25",
+                    "status": "failed"
+                },
+                {
+                    "build": "998",
+                    "date": "2025-12-24",
+                    "status": "failed"
+                },
+                {
+                    "build": "997",
+                    "date": "2025-12-23",
+                    "status": "failed"
+                }
+            ]
+        },
+        {
+            "id": "T5003",
+            "name": "GenerateReport",
+            "suite": "Admin",
+            "status": "passed",
+            "failStep": "",
+            "error": "",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-25",
+            "appError": "",
+            "duration": 2700000
+        },
+        {
+            "id": "T6001",
+            "name": "DataMigration_LargeDataset",
+            "suite": "Admin",
+            "status": "passed",
+            "failStep": "",
+            "error": "",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-20",
+            "appError": "",
+            "duration": 660000
+        },
+        {
+            "id": "T6002",
+            "name": "FullSystemBackup",
+            "suite": "Maintenance",
+            "status": "passed",
+            "failStep": "",
+            "error": "",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-15",
+            "appError": "",
+            "duration": 1320000
+        },
+        {
+            "id": "T6003",
+            "name": "PerformanceStressTest",
+            "suite": "Performance",
+            "status": "passed",
+            "failStep": "",
+            "error": "",
+            "lastSeen": "2025-12-28",
+            "firstSeen": "2025-12-10",
+            "appError": "",
+            "duration": 1440000
+        }
+    ],
+    "metadata": {
+        "build": "Build-1002",
+        "tag": "Release-v2.5",
+        "steps_rerun_data": {
+            "rerun_distribution": {
+                "2": 5,
+                "1": 7
+            }
+        },
+        "env": "Staging",
+        "pass_percentage": 94.4
+    }
+}

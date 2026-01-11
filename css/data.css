@@ -1,0 +1,882 @@
+/* Data pages specific styles - Premium */
+.data-table-container {
+    overflow-x: auto;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    /* For rounded corners */
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--bg-secondary);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #f8fafc;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: var(--bg-secondary);
+}
+
+/* Insight Stats */
+.insight-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--spacing-md) 0;
+}
+
+.insight-stat .h2 {
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    margin-bottom: 0;
+    line-height: 1;
+}
+
+.insight-list {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.insight-item {
+    padding: var(--spacing-md);
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    border-left: 4px solid var(--accent-info);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.bg-success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--accent-success);
+}
+
+.bg-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--accent-warning);
+}
+
+.bg-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--accent-danger);
+}
+
+/* Data Insight Components */
+.data-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-card h4 {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+}
+
+
+.metric-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Premium KPI Design */
+.metric-card.premium {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.metric-card.premium::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-primary), transparent);
+    opacity: 0.7;
+}
+
+.metric-card.premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.metric-card.premium h4 {
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.metric-card.premium .metric-value {
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, var(--text-primary), var(--text-secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+/* Modern 2-Row Header Design */
+.data-table-detailed th {
+    background: #f8fafc;
+    /* Unified background color */
+    color: #475569;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid rgba(226, 232, 240, 0.5);
+    vertical-align: middle;
+    text-align: center;
+    position: sticky;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    top: 0;
+    /* Ensure explicit top alignment */
+}
+
+
+
+/* Fix Story Name specific styles */
+.data-table-detailed th.header-story {
+    text-align: left;
+    min-width: 250px;
+    /* Ensure minimum readability */
+    width: auto;
+    /* Allow it to grow/fill space */
+    padding-left: 1.5rem;
+    border-right: 2px solid #e2e8f0;
+    left: 0;
+    z-index: 101;
+    position: sticky;
+}
+
+/* Sub-labels styling - Removed as we have explicit rows now,
+   but keeping if used elsewhere or legacy */
+.data-table-detailed th .sub-label {
+    display: none;
+}
+
+
+/* Composite Header Styling */
+.data-table-detailed th.composite-header {
+    text-align: center;
+    padding: 0.5rem;
+    vertical-align: middle;
+    background: #f8fafc;
+    /* Default border from generic th */
+    line-height: 1.2;
+}
+
+.data-table-detailed th .header-main {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 2px;
+}
+
+.data-table-detailed th .header-sub {
+    font-size: 0.65rem;
+    color: #64748b;
+    font-weight: 500;
+    text-transform: none;
+    /* Keep "Total | Pass | Fail" readable */
+}
+
+/* Composite Data Styling */
+.composite-data {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+}
+
+.composite-data .divider {
+    color: #cbd5e1;
+    font-size: 0.75rem;
+}
+
+/* Ensure metric values align nicely in composite view */
+.metric-val {
+    min-width: 14px;
+    text-align: center;
+}
+
+
+/* Hover effect on headers */
+.data-table-detailed thead tr:hover th {
+    background-color: #f1f5f9;
+}
+
+/* Pass/Fail Specific Coloring in Header */
+.data-table-detailed th.status-passed {
+    color: #059669;
+    background: rgba(220, 252, 231, 0.3);
+}
+
+.data-table-detailed th.status-failed {
+    color: #dc2626;
+    background: rgba(254, 226, 226, 0.3);
+}
+
+/* Table container */
+.data-table-container {
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: auto;
+    position: relative;
+}
+
+/* Table cells */
+.data-table-detailed td {
+    padding: 1.15rem 1rem;
+    /* More breathing room */
+    border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    /* Default background */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    /* Align numbers */
+    font-size: 0.85rem;
+}
+
+/* First column (Story Name) left aligned */
+.data-table-detailed td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: #334155;
+    padding-left: 1.5rem;
+}
+
+/* Last column (Links) */
+.data-table-detailed td:last-child {
+    text-align: center;
+}
+
+/* Row hover effect */
+.data-table-detailed tr:hover td {
+    background: linear-gradient(90deg, rgba(248, 250, 252, 0.8) 0%, rgba(241, 245, 249, 0.6) 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    transform: translateY(-1px);
+}
+
+.data-table-detailed tr:last-child td {
+    border-bottom: none;
+}
+
+/* Soft Badges - Modern Border Design */
+.badge-soft {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    min-width: 28px;
+    text-align: center;
+    border: 1.5px solid;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.badge-soft.neutral {
+    border-color: #cbd5e1;
+    color: #64748b;
+    background: rgba(226, 232, 240, 0.2);
+}
+
+.badge-soft.neutral:hover {
+    background: rgba(226, 232, 240, 0.4);
+    border-color: #94a3b8;
+}
+
+.badge-soft.success {
+    border-color: #86efac;
+    color: #15803d;
+    background: rgba(220, 252, 231, 0.3);
+}
+
+.badge-soft.success:hover {
+    background: rgba(220, 252, 231, 0.5);
+    border-color: #4ade80;
+}
+
+.badge-soft.danger {
+    border-color: #fca5a5;
+    color: #b91c1c;
+    background: rgba(254, 226, 226, 0.3);
+}
+
+.badge-soft.danger:hover {
+    background: rgba(254, 226, 226, 0.5);
+    border-color: #f87171;
+}
+
+.timestamp {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+.duration-mono {
+    font-family: 'SF Mono', 'Roboto Mono', Menlo, monospace;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.rerun-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rerun-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.95rem;
+}
+
+.rerun-item:last-child {
+    border-bottom: none;
+}
+
+.rerun-count {
+    font-weight: 600;
+    color: var(--accent-warning);
+}
+
+/* Charts Table Specifics */
+.data-table-detailed th {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.data-table-detailed .multi-col-header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    background: var(--bg-secondary);
+}
+
+.sub-header-row th {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding: 0.5rem;
+    background: var(--bg-secondary);
+    border-top: none;
+}
+
+.status-passed {
+    color: var(--accent-success);
+}
+
+.status-failed {
+    color: var(--accent-danger);
+}
+
+.report-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.report-link {
+    text-decoration: none;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+
+/* --- MODERN EXPANDABLE TABLE STYLES --- */
+
+/* Main Container styling */
+.data-table-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    /* Softer, deeper shadow */
+    border: none;
+    /* remove default border */
+    overflow: auto;
+    max-height: 80vh;
+    /* Restore max-height for scrolling */
+    /* Ensure rounded corners clip content */
+    margin-bottom: 2rem;
+}
+
+.data-table-detailed {
+    width: 100%;
+    border-collapse: separate;
+    /* Changed to separate to allow spacing/borders on tbody */
+    border-spacing: 0;
+    /* crucial for modern look */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Global Light Borders for Header and Rows */
+.data-table-detailed th,
+.data-table-detailed td {
+    border: 1px solid #f1f5f9;
+    /* Light border for all cells */
+}
+
+/* Header Styling */
+.data-table-detailed thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    /* Default center for metrics */
+}
+
+.data-table-detailed thead th.text-left {
+    text-align: left;
+}
+
+.data-table-detailed thead th.group-header {
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.7rem;
+    color: #475569;
+}
+
+/* Row Styling */
+.data-table-detailed tbody.test-group {
+    transition: all 0.2s ease;
+}
+
+/* Group Border Logic */
+.data-table-detailed tbody.test-group.expanded-group {
+    position: relative;
+}
+
+/* This creates the outline effect for the group */
+.data-table-detailed tbody.test-group.expanded-group td:first-child {
+    border-left: 2px solid #cbd5e1 !important;
+}
+
+.data-table-detailed tbody.test-group.expanded-group td:last-child {
+    border-right: 2px solid #cbd5e1 !important;
+}
+
+.data-table-detailed tbody.test-group.expanded-group tr:first-child td {
+    border-top: 2px solid #cbd5e1 !important;
+}
+
+.data-table-detailed tbody.test-group.expanded-group tr:last-child td {
+    border-bottom: 2px solid #cbd5e1 !important;
+}
+
+
+.data-table-detailed tbody tr.parent-row {
+    transition: background-color 0.2s ease;
+}
+
+.data-table-detailed tbody tr.parent-row:hover {
+    background-color: #f8fafc;
+}
+
+
+/* --- Clean Card Design for Expanded Rows --- */
+
+/* Parent Row Active State */
+/* Parent Row Active State */
+/* Parent Row Active State */
+.data-table-detailed tbody tr.parent-row.expanded td {
+    /* border-bottom removal reverted to show default grid */
+    background-color: #f8fafc;
+}
+
+.data-table-detailed tbody tr.parent-row.expanded {
+    background-color: #f8fafc;
+    /* transition: background-color 0.2s ease; - Removed to prevent border flicker */
+}
+
+/* Toggle Button (Modern Circular) */
+.btn-toggle-rerun {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    /* Circle */
+    margin-right: 12px;
+    color: #64748b;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-toggle-rerun svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.5;
+    position: relative;
+    left: 0.5px;
+    /* Visual center adjustment for chevron */
+}
+
+.btn-toggle-rerun:hover {
+    color: #3b82f6;
+    border-color: #3b82f6;
+    background: #eff6ff;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.15);
+}
+
+.btn-toggle-rerun.active {
+    transform: rotate(90deg);
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+
+/* --- Rerun Card Layout (Modern) --- */
+.child-row.visible {
+    display: table-row;
+    animation: fadeInRow 0.3s ease;
+}
+
+.rerun-cards-container {
+    padding: 1.5rem 2rem 1.5rem 3.8rem;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+/* NEW: Table-Row Based Previous Runs Style */
+.child-row {
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+.child-row.visible {
+    display: table-row !important;
+    animation: fadeInRow 0.3s ease;
+}
+
+.child-row:hover td {
+    background-color: #e0e7ef !important;
+}
+
+.child-row td {
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5) !important;
+    font-size: 0.8rem !important;
+    color: #475569 !important;
+    text-align: center;
+}
+
+/* Child Row Styling */
+.child-row td:first-child {
+    text-align: left;
+    position: relative;
+    /* Maintain padding for text but use pseudo-elements for lines */
+    padding-left: 3.8rem !important;
+}
+
+/* Vertical Line */
+.child-row td:first-child::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 21px;
+    /* Aligned with parent toggle center (approx) */
+    width: 2px;
+    background-color: #cbd5e1;
+    z-index: 1;
+}
+
+/* Horizontal Line */
+.child-row td:first-child::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 21px;
+    width: 35px;
+    /* Reach the text */
+    height: 2px;
+    background-color: #cbd5e1;
+    z-index: 1;
+}
+
+/* Stop the vertical line halfway for the last child */
+.child-row.is-last-child td:first-child::before {
+    height: 50%;
+    bottom: auto;
+}
+
+/* Styles for attempt tag to look clean with the line */
+.attempt-tag {
+    position: relative;
+    z-index: 2;
+    background: #e2e8f0;
+    /* Ensure background covers line if needed */
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.child-row:last-of-type td {
+    border-bottom: 1px solid #e2e8f0;
+    /* Default border */
+}
+
+.attempt-tag {
+    background: #e2e8f0;
+    color: #475569;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rerun-card-header {
+    margin-bottom: 0.25rem;
+}
+
+.rerun-attempt-tag {
+    font-weight: 700;
+    color: #475569;
+    font-size: 0.9rem;
+}
+
+.rerun-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+    /* Slight indent for content */
+}
+
+.rerun-step-info {
+    font-size: 0.85rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.status-text-failed {
+    color: #dc2626;
+    font-weight: 700;
+    margin-left: 0.5rem;
+}
+
+.rerun-stacktrace-block {
+    font-family: 'SF Mono', 'Roboto Mono', Menlo, monospace;
+    font-size: 0.8rem;
+    color: #b91c1c;
+    /* User asked for stacktrace in red/error color usually implied */
+    /* Check user prompt: "Exception in thread..." usually implies code block */
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.5;
+    background: transparent;
+    /* Clean look as requested */
+    /* Or maybe light background? User didn't specify, but code blocks usually need separation. */
+    padding: 0;
+}
+
+/* Status Badges (Modern) */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    line-height: 1;
+}
+
+.status-pill.passed {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.status-pill.failed {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.status-pill.skipped {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+/* Scenario/Step Metrics */
+.metric-group {
+    display: flex;
+    gap: 8px;
+    /* space between numbers */
+    justify-content: center;
+    font-family: 'Roboto Mono', monospace;
+    /* Monospace for numbers */
+}
+
+.metric-val {
+    font-size: 0.85rem;
+}
+
+.metric-val.pass {
+    color: #16a34a;
+}
+
+.metric-val.fail {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.metric-val.total {
+    color: #64748b;
+}
+
+/* Links Group */
+.action-links {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.link-icon {
+    display: inline-flex;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.link-icon:hover {
+    border-color: #94a3b8;
+    color: #334155;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* SVG Icon styles */
+.icon-svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.5;
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

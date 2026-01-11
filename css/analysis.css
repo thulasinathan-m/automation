@@ -1,0 +1,427 @@
+/* Analysis Page Styles - Enhanced Design (Dynamic Split View) */
+
+/* --- Layout & Typography --- */
+.analysis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.analysis-header h2 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+/* --- Control Bar --- */
+.analysis-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    background: var(--bg-primary);
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    align-items: center;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.search-wrapper {
+    position: relative;
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--accent-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb), 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.filter-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: var(--border-radius-md);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.filter-btn.active {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+/* --- Split View Container --- */
+.analysis-split-container {
+    display: flex;
+    height: calc(100vh - 220px);
+    /* Adjust based on header/nav height */
+    min-height: 500px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Left Pane: List */
+.list-pane {
+    flex-grow: 1;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* Minimum width constraint managed by JS */
+    overflow-x: hidden;
+    /* Prevent content from pushing width */
+}
+
+/* Resizer Handle */
+.resizer {
+    width: 5px;
+    cursor: col-resize;
+    background: transparent;
+    transition: background 0.2s;
+    flex-shrink: 0;
+    margin: 0 2px;
+    display: block;
+    /* Always visible */
+}
+
+.resizer:hover,
+.resizer.resizing {
+    background: var(--accent-primary);
+    opacity: 0.5;
+}
+
+/* Right Pane: Details */
+.details-pane {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    /* Always flex */
+    flex-direction: column;
+    overflow: hidden;
+    width: 70%;
+    /* Default width */
+    flex-shrink: 0;
+}
+
+/* Analysis Table in List Pane */
+.analysis-table {
+    width: 100%;
+    table-layout: fixed;
+    /* Crucial for resizing */
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.analysis-table th {
+    background: var(--bg-secondary);
+    padding: var(--spacing-md);
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.analysis-table td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.analysis-table tr:last-child td {
+    border-bottom: none;
+}
+
+.analysis-table tr {
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+.analysis-table tr:hover {
+    background-color: var(--bg-secondary);
+}
+
+.analysis-table tr.active {
+    background-color: rgba(var(--accent-primary-rgb), 0.1);
+    /* Light tint of active color */
+    border-left: 3px solid var(--accent-primary);
+}
+
+.analysis-table tr.active td {
+    color: var(--accent-primary);
+    font-weight: 500;
+}
+
+
+.details-header {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    /* Add gap */
+}
+
+.details-header>div:first-child {
+    min-width: 0;
+    /* Enable flex shrinkage for text */
+    flex: 1;
+}
+
+.details-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    /* Prevent button from shrinking */
+    margin-left: auto;
+    /* Push to right just in case */
+}
+
+.details-close-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    /* Very light hover bg */
+    color: var(--text-primary);
+}
+
+.details-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-xl);
+}
+
+.details-footer {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* Detail Elements */
+.detail-row {
+    margin-bottom: var(--spacing-lg);
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+.detail-value {
+    color: var(--text-primary);
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+.code-block {
+    background: #1e1e1e;
+    color: #e5e5e5;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: 1px solid #333;
+}
+
+/* Badges */
+.failure-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.badge-system {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #d8b4fe;
+}
+
+.badge-new {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: 1px solid #fca5a5;
+}
+
+.badge-consistent {
+    background-color: #ffedd5;
+    color: #f97316;
+    border: 1px solid #fdba74;
+}
+
+.badge-flaky {
+    background-color: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+}
+
+.badge-other {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+}
+
+/* History Links */
+.build-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    border-radius: var(--border-radius-sm);
+    min-width: 70px;
+    text-align: center;
+}
+
+.build-link.failed {
+    border-bottom: 2px solid var(--accent-danger);
+}
+
+.build-link.passed {
+    border-bottom: 2px solid var(--accent-success);
+}
+
+.build-link.flaky {
+    border-bottom: 2px solid var(--accent-warning);
+}
+
+/* --- Historical Trend in Header --- */
+.historical-trend-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.trend-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.trend-points-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trend-point {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.trend-point-passed {
+    background-color: #22c55e;
+    border-color: #16a34a;
+}
+
+.trend-point-failed {
+    background-color: #ef4444;
+    border-color: #dc2626;
+}
+
+.trend-point-gray {
+    background-color: #9ca3af;
+    border-color: #6b7280;
+}
+
+.trend-point:hover {
+    transform: scale(1.4);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.trend-point-passed:hover {
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4);
+}
+
+.trend-point-failed:hover {
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+.trend-point-gray:hover {
+    box-shadow: 0 2px 8px rgba(156, 163, 175, 0.4);
+}
