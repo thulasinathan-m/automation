@@ -1,0 +1,39 @@
+<div class="unified-charts-layout">
+    <div class="chart-controls">
+        <!-- Source Toggle (Primary) -->
+        <div class="control-group">
+            <span class="control-label">Source:</span>
+            <div class="toggle-switch-container">
+                <button class="toggle-btn {{ source == 'data' ? 'active' : '' }}" data-source="data">
+                    Con's Data
+                </button>
+                <button class="toggle-btn {{ source == 'cons' ? 'active' : '' }}" data-source="cons">
+                    End Con's Data
+                </button>
+            </div>
+        </div>
+
+        <!-- View Toggle (Secondary) -->
+        <div class="control-group">
+            <span class="control-label">View:</span>
+            <div class="view-options-container">
+                <button class="view-btn {{ view == 'insight' ? 'active' : '' }}" data-view="insight">
+                    <span class="icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </span>
+                    Insight
+                </button>
+                <button class="view-btn {{ view == 'charts' ? 'active' : '' }}" data-view="charts">
+                    <span class="icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </span>
+                    Charts
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="unified-content-area" class="unified-content">
+        <div class="loading-spinner">Initializing view...</div>
+    </div>
+</div>

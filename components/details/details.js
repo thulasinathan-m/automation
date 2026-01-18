@@ -2,7 +2,7 @@
  * Details Page Component
  * Comprehensive list of all test cases with logs
  */
-import { dataLoader } from './dataLoader.js';
+import { dataLoader } from '../../js/dataLoader.js';
 
 export const Details = {
     render: async function (container) {

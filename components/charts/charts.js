@@ -7,6 +7,7 @@ import { DataInsight } from './dataInsight.js';
 import { DataCharts } from './dataCharts.js';
 import { ConsDataInsight } from './consDataInsight.js';
 import { ConsDataCharts } from './consDataCharts.js';
+import { TemplateManager } from '../../js/templateManager.js';
 
 export const UnifiedCharts = {
     // State to track current selections
@@ -16,48 +17,16 @@ export const UnifiedCharts = {
     },
 
     render: async function (container) {
-        // Clear container and setup layout structure
-        container.innerHTML = `
-            <div class="unified-charts-layout">
-                <div class="chart-controls">
-                    <!-- Source Toggle (Primary) -->
-                    <div class="control-group">
-                        <span class="control-label">Source:</span>
-                        <div class="toggle-switch-container">
-                            <button class="toggle-btn ${this.state.source === 'data' ? 'active' : ''}" data-source="data">
-                                Con's Data
-                            </button>
-                            <button class="toggle-btn ${this.state.source === 'cons' ? 'active' : ''}" data-source="cons">
-                                End Con's Data
-                            </button>
-                        </div>
-                    </div>
+        // Prepare data for template
+        const templateData = {
+            sourceDataActive: this.state.source === 'data' ? 'active' : '',
+            sourceConsActive: this.state.source === 'cons' ? 'active' : '',
+            viewInsightActive: this.state.view === 'insight' ? 'active' : '',
+            viewChartsActive: this.state.view === 'charts' ? 'active' : ''
+        };
 
-                    <!-- View Toggle (Secondary) -->
-                    <div class="control-group">
-                        <span class="control-label">View:</span>
-                        <div class="view-options-container">
-                            <button class="view-btn ${this.state.view === 'insight' ? 'active' : ''}" data-view="insight">
-                                <span class="icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                                </span>
-                                Insight
-                            </button>
-                            <button class="view-btn ${this.state.view === 'charts' ? 'active' : ''}" data-view="charts">
-                                <span class="icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                                </span>
-                                Charts
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="unified-content-area" class="unified-content">
-                    <div class="loading-spinner">Initializing view...</div>
-                </div>
-            </div>
-        `;
+        const html = await TemplateManager.render('components/charts/charts.html', templateData);
+        container.innerHTML = html;
 
         this.addEventListeners(container);
         this.renderContent();

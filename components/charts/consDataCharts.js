@@ -1,8 +1,8 @@
 /**
  * Consolidated Data Charts Page Component
  */
-import { dataLoader } from './dataLoader.js';
-import { charts } from './charts.js';
+import { dataLoader } from '../../js/dataLoader.js';
+import { charts } from '../../js/charts.js';
 
 export const ConsDataCharts = {
     render: async function (container) {
@@ -17,7 +17,8 @@ export const ConsDataCharts = {
     },
 
     renderContent: function (container, data) {
-        const { releases } = data;
+        // Use the releases array prepared by DataLoader
+        const releases = data.releases || [];
 
         container.innerHTML = `
         <div class="card">

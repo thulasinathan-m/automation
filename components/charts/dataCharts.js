@@ -1,8 +1,8 @@
 /**
  * Data Charts Page Component
  */
-import { dataLoader } from './dataLoader.js';
-import { Utils } from './utils.js';
+import { dataLoader } from '../../js/dataLoader.js';
+import { Utils } from '../../js/util.js';
 
 export const DataCharts = {
     render: async function (container) {
@@ -20,25 +20,9 @@ export const DataCharts = {
     renderCharts: function (container, results) {
         const { tests } = results;
 
-        // Group tests by ID to identify attempts of the same test
-        const groupedMap = new Map();
-        tests.forEach(test => {
-            if (!groupedMap.has(test.id)) {
-                groupedMap.set(test.id, []);
-            }
-            groupedMap.get(test.id).push(test);
-        });
-
-        // Convert to array of groups, identifying latest and previous runs
-        const groupedData = Array.from(groupedMap.values()).map(runs => {
-            const sortedRuns = [...runs].reverse();
-            return {
-                latest: sortedRuns[0],
-                previous: sortedRuns.slice(1)
-            };
-        });
-
-        const relevantGroups = groupedData;
+        // No need to flatten and regroup. We use the hierarchical structure from DataLoader directly.
+        // Structure: tests array -> each test has { ..., runs: [...] }
+        // Latest run is the last element in 'runs' array.
 
         const formatTime = (isoString) => {
             if (!isoString) return 'N/A';
@@ -60,9 +44,9 @@ export const DataCharts = {
 
         // Updated Individual Toggle Handler
         const toggleReruns = (id, btn) => {
-            const childRows = container.querySelectorAll(`.child-row-${id}`);
-            const parentRow = btn.closest('tr'); // Still needed for immediate row styles if any
-            const parentTbody = btn.closest('tbody'); // Get the group
+            const childRows = container.querySelectorAll(`.child-row-${id}`); // ID is now just Name
+            const parentRow = btn.closest('tr');
+            const parentTbody = btn.closest('tbody');
             const isActive = btn.classList.contains('active');
 
             if (isActive) {
@@ -85,12 +69,12 @@ export const DataCharts = {
         };
 
         const getStatusBadge = (status) => {
-            const s = status.toLowerCase();
+            const s = status ? status.toLowerCase() : 'unknown';
             return `<span class="status-pill ${s}">${s}</span>`;
         };
 
         const renderMetric = (val, type) => {
-            if (val === '-' || val === 0) return `<span class="metric-val neutral">${val}</span>`;
+            if (val === '-' || val === 0 || val === null || val === undefined) return `<span class="metric-val neutral">-</span>`;
             if (type === 'pass') return `<span class="metric-val pass">${val}</span>`;
             if (type === 'fail') return `<span class="metric-val fail">${val}</span>`;
             return `<span class="metric-val">${val}</span>`;
@@ -101,7 +85,7 @@ export const DataCharts = {
             <div class="section-header">
                 <h3>Test Execution Details</h3>
                 <div class="table-actions">
-                     <span class="text-muted" style="font-size: 0.85rem">Showing ${relevantGroups.length} unique tests</span>
+                     <span class="text-muted" style="font-size: 0.85rem">Showing ${tests.length} tests</span>
                 </div>
             </div>
             
@@ -132,79 +116,80 @@ export const DataCharts = {
                             <th>Links</th>
                         </tr>
                     </thead>
-                    ${relevantGroups.map(group => {
-            const test = group.latest;
-            const previousRuns = group.previous;
-            const steps = test.steps || { total: '-', passed: '-', failed: '-' };
-            const rerunCount = test.rerun || 0;
-            const totalExecs = 1 + rerunCount;
-            let scenPass = test.status === 'passed' ? 1 : 0;
-            let scenFail = test.status === 'passed' ? rerunCount : totalExecs;
+                    ${tests.map(test => {
+            const runs = test.runs || [];
+            const lastRun = runs.length > 0 ? runs[runs.length - 1] : { steps: {} };
+            const previousRuns = runs.length > 1 ? runs.slice(0, runs.length - 1).reverse() : [];
 
-            if (test.status === 'passed') {
-                scenFail = rerunCount;
-            } else {
-                scenPass = 0;
-                scenFail = totalExecs;
-            }
+            // Metrics for the top-level row (Summarized from test object or last run)
+            // If test.status is 'passed', we assume all scenarios in final run passed? 
+            // Actually 'scenario' per test seem to be 1 in JSON.
+            const totalScenarios = 1;
+            const passedScenarios = test.status === 'pass' || test.status === 'passed' ? 1 : 0;
+            const failedScenarios = test.status === 'failed' ? 1 : 0;
 
-            const timestamp = test.lastSeen || 'N/A';
-            const groupId = test.id;
+            const steps = lastRun.steps || { total: '-', passed: '-', failed: '-' };
+
             const hasReruns = previousRuns.length > 0;
+            // const groupId = test.id.replace(/\s+/g, '-'); // Sanitize ID for DOM if needed, but simple string usually ok if no special chars
+            // Let's rely on simple replace for ID safely
+            const groupId = test.id.replace(/[^a-zA-Z0-9-_]/g, '_');
 
             const toggleBtn = hasReruns
                 ? `<button class="btn-toggle-rerun main-toggle" data-id="${groupId}">
-                 <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
-               </button>`
+                             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
+                           </button>`
                 : `<button class="btn-toggle-rerun" style="visibility: hidden; pointer-events: none;">
-                 <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
-               </button>`;
+                             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
+                           </button>`;
 
             // Main Row
             const mainRow = `
-            <tr class="parent-row" data-id="${groupId}">
-                <td class="cell-left">
-                    <div style="display: flex; align-items: center;">
-                        ${toggleBtn}
-                        <span>${test.name}</span>
-                    </div>
-                </td>
-                <td class="col-separator">${getStatusBadge(test.status)}</td>
-                <td class="col-group-scenario col-separator">
-                    <div class="composite-data">
-                        ${renderMetric(totalExecs, 'total')}
-                        <span class="divider">|</span>
-                        ${renderMetric(scenPass, 'pass')}
-                        <span class="divider">|</span>
-                        ${renderMetric(scenFail > 0 ? scenFail : '-', 'fail')}
-                    </div>
-                </td>
-                <td class="col-group-steps col-separator">
-                    <div class="composite-data">
-                        ${renderMetric(steps.total, 'total')}
-                        <span class="divider">|</span>
-                        ${renderMetric(steps.passed, 'pass')}
-                        <span class="divider">|</span>
-                        ${renderMetric(steps.failed !== '-' && steps.failed > 0 ? steps.failed : '-', 'fail')}
-                    </div>
-                </td>
-                <td class="col-separator">
-                    ${hasReruns ? `<span class="badge-rerun-count">${previousRuns.length}</span>` : '-'}
-                </td>
-                <td style="color: #64748b; font-size: 0.8rem;">${formatTime(timestamp)}</td>
-                <td class="duration-mono col-separator">${Utils.formatDuration(test.duration)}</td>
-                <td>
-                    <div class="action-links">
-                        <a href="#" class="link-icon">HTML</a>
-                        <a href="#" class="link-icon">TXT</a>
-                        <a href="#" class="link-icon">CSV</a>
-                    </div>
-                </td>
-            </tr>
-            ${this.generatePreviousRunsRows(previousRuns, groupId, getStatusBadge, renderMetric, formatTime)}
-        `;
+                        <tr class="parent-row" data-id="${groupId}">
+                            <td class="cell-left">
+                                <div style="display: flex; align-items: center;">
+                                    ${toggleBtn}
+                                    <span title="${test.name}">${test.name}</span>
+                                </div>
+                            </td>
+                            <td class="col-separator">${getStatusBadge(test.status)}</td>
+                            <td class="col-group-scenario col-separator">
+                                <div class="composite-data">
+                                    ${renderMetric(totalScenarios, 'total')}
+                                    <span class="divider">|</span>
+                                    ${renderMetric(passedScenarios, 'pass')}
+                                    <span class="divider">|</span>
+                                    ${renderMetric(failedScenarios > 0 ? failedScenarios : '-', 'fail')}
+                                </div>
+                            </td>
+                            <td class="col-group-steps col-separator">
+                                <div class="composite-data">
+                                    ${renderMetric(steps.total, 'total')}
+                                    <span class="divider">|</span>
+                                    ${renderMetric(steps.passed, 'pass')}
+                                    <span class="divider">|</span>
+                                    ${renderMetric(steps.failed !== '-' && steps.failed > 0 ? steps.failed : '-', 'fail')}
+                                </div>
+                            </td>
+                            <td class="col-separator">
+                                ${hasReruns ? `<span class="badge-rerun-count">${previousRuns.length}</span>` : '-'}
+                            </td>
+                            <td style="color: #64748b; font-size: 0.8rem;">${formatTime(test.lastSeen)}</td>
+                            <td class="duration-mono col-separator">${Utils.formatDuration(test.duration)}</td>
+                            <td>
+                                <div class="action-links">
+                                    <a href="#" class="link-icon">HTML</a>
+                                    <a href="#" class="link-icon">TXT</a>
+                                    <a href="#" class="link-icon">CSV</a>
+                                </div>
+                            </td>
+                        </tr>
+                        ${this.generatePreviousRunsRows(previousRuns, groupId, getStatusBadge, renderMetric, formatTime)}
+                        <tr class="group-spacer"><td colspan="8"></td></tr>
+                    `;
             // Wrap in tbody
-            return `<tbody class="test-group" id="group-${groupId}">${mainRow}</tbody>`;
+            const statusClass = (test.status === 'pass' || test.status === 'passed') ? 'group-status-pass' : 'group-status-fail';
+            return `<tbody class="test-group ${statusClass}" id="group-${groupId}">${mainRow}</tbody>`;
         }).join('')}
                 </table>
             </div>
@@ -225,9 +210,17 @@ export const DataCharts = {
     generatePreviousRunsRows: function (runs, groupId, getStatusBadge, renderMetric, formatTime) {
         return runs.map((run, index) => {
             const steps = run.steps || { total: '-', passed: '-', failed: '-' };
-            const attemptNumber = runs.length - index;
+            // runs are already reversed in the call above (latest previous first)
+            // Let's say we have runs [3, 2, 1] (latest was 4). map index 0 -> Run #3
+            const attemptNumber = run.runId;
+
             const isLast = index === runs.length - 1;
             const lastChildClass = isLast ? 'is-last-child' : '';
+
+            // Previous run scenarios
+            // Infer from status
+            const passed = run.status === 'passed' ? 1 : 0;
+            const failed = run.status === 'failed' ? 1 : 0;
 
             return `
             <tr class="child-row child-row-${groupId} ${lastChildClass}" style="display: none;">
@@ -239,9 +232,9 @@ export const DataCharts = {
                     <div class="composite-data">
                         <span class="metric-val total">1</span>
                         <span class="divider">|</span>
-                        ${renderMetric(run.status === 'passed' ? 1 : 0, 'pass')}
+                        ${renderMetric(passed, 'pass')}
                         <span class="divider">|</span>
-                        ${renderMetric(run.status === 'failed' ? 1 : '-', 'fail')}
+                        ${renderMetric(failed > 0 ? failed : '-', 'fail')}
                     </div>
                 </td>
                 <td class="col-group-steps col-separator">

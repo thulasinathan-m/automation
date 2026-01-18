@@ -18,7 +18,8 @@ export class Charts {
             tooltip.style.pointerEvents = "none";
             tooltip.style.opacity = "0";
             tooltip.style.transform = "translate(-50%, -100%)";
-            tooltip.style.marginTop = "-8px";
+            tooltip.style.marginTop = "-15px"; // Increased gap for better breathing room
+            tooltip.style.transition = "opacity 0.2s, transform 0.2s ease-out"; // Smoother movement
             tooltip.style.zIndex = "9999";
             document.body.appendChild(tooltip);
         }
@@ -464,14 +465,33 @@ export class Charts {
                 activeDot.style.opacity = "1";
 
                 // Use global tooltip
+                const dateHtml = point.original.date ? `<span class="chart-tooltip-date">${point.original.date}</span>` : '';
                 this.tooltip.innerHTML = `
-                    <div style="font-size:10px; color:var(--text-muted); margin-bottom:2px;">${point.label}</div>
-                    <div style="font-weight:bold; font-size:12px;">${formatValue(point.value)}</div>
+                    <div class="chart-tooltip-header">
+                        <span class="chart-tooltip-label">${point.label}</span>
+                        ${dateHtml}
+                    </div>
+                    <div class="chart-tooltip-value">
+                        <span class="chart-tooltip-indicator" style="background: ${color}"></span>
+                        ${formatValue(point.value)}
+                    </div>
                 `;
 
                 // Calculate absolute position using screen coordinates
                 const absoluteX = window.scrollX + rect.left + (point.x / scaleX);
                 const absoluteY = window.scrollY + rect.top + (point.y * (rect.height / height));
+
+                // Smart Position: Check if there's enough space above
+                const tooltipHeight = 100; // Estimated height
+                const spaceAbove = absoluteY - window.scrollY;
+
+                if (spaceAbove < tooltipHeight + 50) {
+                    // Not enough space above, flip to bottom
+                    this.tooltip.style.transform = "translate(-50%, 15px)";
+                } else {
+                    // Standard position (above)
+                    this.tooltip.style.transform = "translate(-50%, -100%)";
+                }
 
                 this.tooltip.style.left = `${absoluteX}px`;
                 this.tooltip.style.top = `${absoluteY}px`;
@@ -565,6 +585,219 @@ export class Charts {
         ];
         return colors[index % colors.length];
     }
+    /**
+     * Create an Animated Circular Progress Bar (Premium)
+     * @param {HTMLElement} container 
+     * @param {number} value - 0 to 100
+     * @param {string} label - Label text below the percentage
+     * @param {Object} options 
+     */
+    createAnimatedCircularProgressBar(container, value, label, options = {}) {
+        container.innerHTML = '';
+        container.style.display = 'flex';
+        container.style.flexDirection = 'column';
+        container.style.alignItems = 'center';
+        container.style.justifyContent = 'center';
+
+        const {
+            size = 180,
+            thickness = 20,
+            passThreshold = 90,
+            colorPass = '#10b981',
+            colorFail = '#ef4444',
+            bgColor = '#eceff1',
+            textColor = '#1f2937'
+        } = options;
+
+        const isPass = value >= passThreshold;
+
+        // 1. Status Header (Above the Chart)
+        const statusDiv = document.createElement('div');
+        statusDiv.style.marginBottom = '8px';
+        statusDiv.style.fontFamily = "'Inter', sans-serif";
+        statusDiv.style.fontWeight = '700';
+        statusDiv.style.fontSize = '14px';
+        statusDiv.style.letterSpacing = '1px';
+        statusDiv.style.textTransform = 'uppercase';
+        statusDiv.style.color = isPass ? colorPass : colorFail;
+        statusDiv.textContent = isPass ? "Healthy" : "Need Attention";
+        container.appendChild(statusDiv);
+
+        const radius = (size - thickness) / 2;
+        const center = size / 2;
+        const circumference = 2 * Math.PI * radius;
+
+        // Ensure visible gap for high values (but not 100%)
+        let offset = circumference - (value / 100) * circumference;
+        if (value < 100 && value > 98) {
+            // Force a minimum gap so it doesn't look like 100%
+            // Gap roughly equal to thickness
+            const minGap = thickness * 1.2;
+            const minOffset = (minGap / circumference) * circumference; // Actually minGap is arc length
+            if (offset < minGap) offset = minGap;
+        }
+
+        // Gradients
+        const gradientId = `grad-${Math.random().toString(36).substr(2, 9)}`;
+        const startColor = isPass ? '#34d399' : '#f87171';
+        const endColor = isPass ? '#059669' : '#dc2626';
+
+        const svg = document.createElementNS(this.ns, "svg");
+        svg.setAttribute("width", size);
+        svg.setAttribute("height", size);
+        svg.style.display = "block";
+        svg.style.margin = "0 auto";
+        svg.style.overflow = "visible";
+
+        const defs = document.createElementNS(this.ns, "defs");
+
+        // Linear Gradient for stroke
+        const linearGradient = document.createElementNS(this.ns, "linearGradient");
+        linearGradient.id = gradientId;
+        linearGradient.setAttribute("x1", "0%");
+        linearGradient.setAttribute("y1", "0%");
+        linearGradient.setAttribute("x2", "100%");
+        linearGradient.setAttribute("y2", "0%");
+
+        const stop1 = document.createElementNS(this.ns, "stop");
+        stop1.setAttribute("offset", "0%");
+        stop1.setAttribute("stop-color", startColor);
+
+        const stop2 = document.createElementNS(this.ns, "stop");
+        stop2.setAttribute("offset", "100%");
+        stop2.setAttribute("stop-color", endColor);
+
+        linearGradient.appendChild(stop1);
+        linearGradient.appendChild(stop2);
+        defs.appendChild(linearGradient);
+
+        // Drop Shadow for the progress ring (Glow)
+        const filterId = `shadow-${Math.random().toString(36).substr(2, 9)}`;
+        const filter = document.createElementNS(this.ns, "filter");
+        filter.id = filterId;
+        // x, y, width, height adjustment to prevent clipping
+        filter.setAttribute("x", "-50%");
+        filter.setAttribute("y", "-50%");
+        filter.setAttribute("width", "200%");
+        filter.setAttribute("height", "200%");
+
+        filter.innerHTML = `
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="${endColor}" flood-opacity="0.5"/>
+        `;
+        defs.appendChild(filter);
+
+        // Inner shadow for track (Neumorphic Groove)
+        // Creates a "pressed in" look
+        const innerShadowId = `inner-${Math.random().toString(36).substr(2, 9)}`;
+        const innerFilter = document.createElementNS(this.ns, "filter");
+        innerFilter.id = innerShadowId;
+        innerFilter.setAttribute("x", "-50%");
+        innerFilter.setAttribute("y", "-50%");
+        innerFilter.setAttribute("width", "200%");
+        innerFilter.setAttribute("height", "200%");
+
+        innerFilter.innerHTML = `
+            <!-- Shadow offset -->
+            <feOffset dx="2" dy="2"/>
+            <feGaussianBlur stdDeviation="2" result="offset-blur"/>
+            <!-- Invert source to get inner part -->
+            <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+            <feFlood flood-color="black" flood-opacity="0.2" result="color"/>
+            <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+            <!-- Blend shadow over original -->
+            <feComposite operator="over" in="shadow" in2="SourceGraphic"/> 
+        `;
+        defs.appendChild(innerFilter);
+
+        svg.appendChild(defs);
+
+        // 1. Background Track (Outer Ring)
+        const track = document.createElementNS(this.ns, "circle");
+        track.setAttribute("cx", center);
+        track.setAttribute("cy", center);
+        track.setAttribute("r", radius);
+        track.setAttribute("fill", "none");
+        track.setAttribute("stroke", bgColor);
+        track.setAttribute("stroke-width", thickness);
+        track.setAttribute("filter", `url(#${innerShadowId})`); // Applied Neumorphic Groove
+        svg.appendChild(track);
+
+        // 2. Animated Progress Circle
+        const progress = document.createElementNS(this.ns, "circle");
+        progress.setAttribute("cx", center);
+        progress.setAttribute("cy", center);
+        progress.setAttribute("r", radius);
+        progress.setAttribute("fill", "none");
+        progress.setAttribute("stroke", `url(#${gradientId})`);
+        progress.setAttribute("stroke-width", thickness);
+        progress.setAttribute("stroke-dasharray", circumference);
+        progress.setAttribute("stroke-dashoffset", circumference);
+        progress.setAttribute("stroke-linecap", "round");
+        progress.style.transition = "stroke-dashoffset 1.5s ease-in-out"; // Slower, smoother
+        progress.style.transform = `rotate(-90deg)`;
+        progress.style.transformOrigin = "50% 50%";
+        progress.setAttribute("filter", `url(#${filterId})`); // Glow
+        svg.appendChild(progress);
+
+        // 3. Center Text Group
+        const textGroup = document.createElementNS(this.ns, "g");
+
+        // Percentage
+        const percentageText = document.createElementNS(this.ns, "text");
+        percentageText.setAttribute("x", center);
+        percentageText.setAttribute("y", center + 4);
+        percentageText.setAttribute("text-anchor", "middle");
+        percentageText.setAttribute("font-family", "'Inter', sans-serif");
+        percentageText.setAttribute("font-weight", "700"); // Match KPI 700
+        percentageText.setAttribute("font-size", `${size * 0.18}px`); // Reduced size
+        percentageText.setAttribute("fill", textColor);
+        percentageText.textContent = "0%";
+        textGroup.appendChild(percentageText);
+
+        // Label
+        if (label) {
+            const labelText = document.createElementNS(this.ns, "text");
+            labelText.setAttribute("x", center);
+            labelText.setAttribute("y", center + (size * 0.12));
+            labelText.setAttribute("text-anchor", "middle");
+            labelText.setAttribute("font-family", "'Inter', sans-serif");
+            labelText.setAttribute("font-weight", "600");
+            labelText.setAttribute("font-size", `${size * 0.07}px`); // Reduced size
+            labelText.setAttribute("fill", "#9ca3af");
+            labelText.setAttribute("style", "letter-spacing: 0.05em; text-transform: uppercase;"); // Match KPI spacing
+            labelText.textContent = label;
+            textGroup.appendChild(labelText);
+
+            // Adjust percentage text up slightly if label exists
+            percentageText.setAttribute("y", center - (size * 0.05));
+        }
+
+        svg.appendChild(textGroup);
+        container.appendChild(svg);
+
+        // Animation
+        setTimeout(() => {
+            progress.setAttribute("stroke-dashoffset", offset);
+        }, 100);
+
+        const duration = 1500;
+        const startTime = performance.now();
+        const animateCounter = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progressRatio = Math.min(elapsed / duration, 1);
+            // Ease in out
+            const ease = progressRatio < .5 ? 2 * progressRatio * progressRatio : -1 + (4 - 2 * progressRatio) * progressRatio;
+
+            const currentVal = (ease * value).toFixed(1);
+            percentageText.textContent = `${currentVal}%`;
+
+            if (progressRatio < 1) {
+                requestAnimationFrame(animateCounter);
+            }
+        };
+        requestAnimationFrame(animateCounter);
+    }
 }
+
 
 export const charts = new Charts();

@@ -13,19 +13,20 @@ export const Utils = {
     },
 
     /**
-     * Format duration from milliseconds
+     * Format duration from milliseconds to hh:mm
      * @param {number} ms 
      * @returns {string}
      */
     formatDuration(ms) {
-        if (ms < 1000) return `${ms}ms`;
-        const seconds = Math.floor(ms / 1000);
-        const minutes = Math.floor(seconds / 60);
-        const hours = Math.floor(minutes / 60);
+        if (!ms || isNaN(ms)) return "00:00";
+        const totalSeconds = Math.floor(ms / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
 
-        if (hours > 0) return `${hours}h ${minutes % 60}m`;
-        if (minutes > 0) return `${minutes}m ${seconds % 60}s`;
-        return `${seconds}s`;
+        const hStr = hours.toString().padStart(2, '0');
+        const mStr = minutes.toString().padStart(2, '0');
+
+        return `${hStr}:${mStr}`;
     },
 
     /**

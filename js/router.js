@@ -31,8 +31,22 @@ export class Router {
         const routeConfig = this.routes[hash];
 
         if (routeConfig) {
-            // Update Title
-            this.pageTitle.textContent = routeConfig.title;
+            // Update Title and Description
+            if (this.pageTitle) {
+                this.pageTitle.textContent = routeConfig.title;
+            }
+
+            const pageDesc = document.getElementById('page-desc');
+            if (pageDesc) {
+                pageDesc.textContent = routeConfig.description || '';
+            }
+
+            // Clear KPI container on route change
+            const kpiContainer = document.getElementById('kpi-container');
+            if (kpiContainer) {
+                kpiContainer.innerHTML = '';
+            }
+
             document.title = `${routeConfig.title} - Test Dashboard`;
 
             // Update Navigation Active State

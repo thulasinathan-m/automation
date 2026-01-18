@@ -1,0 +1,73 @@
+{
+    "CAPD1": [
+        "VerifyCustomerInfo"
+    ],
+    "CAPD2": [
+        "Intellectual Property",
+        "VerifyPaymentGateway_PayPal",
+        "VerifySecUserLogin"
+    ],
+    "DUMD2": [
+        "VerifySecUserLogin",
+        "CheckoutProduct"
+    ],
+    "DASD8": [
+        "Intellectual Property",
+        "CheckUserEligibility",
+        "VerifyCustomerInfo"
+    ],
+    "DASD1": [
+        "VerifySecUserLogin",
+        "VerifyPaymentGateway_Stripe",
+        "VerifyUserLogin"
+    ],
+    "DASD4": [
+        "CheckoutProduct",
+        "VerifyUserLogin",
+        "VerifyPaymentGateway_Stripe"
+    ],
+    "DISD1": [
+        "VerifyUserLogin",
+        "CheckUserEligibility"
+    ],
+    "DOID1": [
+        "VerifyUserLogin",
+        "VerifySecUserLogin"
+    ],
+    "IOIS3": [
+        "Intellectual Property"
+    ],
+    "IUY0D1": [
+        "CheckUserEligibility"
+    ],
+    "VHPD1": [
+        "VerifyCustomerInfo",
+        "Intellectual Property"
+    ],
+    "HJPD1": [
+        "Intellectual Property",
+        "CheckoutProduct",
+        "VerifyPaymentGateway_Stripe"
+    ],
+    "JUID2": [
+        "CheckUserEligibility",
+        "VerifyUserLogin"
+    ],
+    "KIHD6": [
+        "CheckUserEligibility",
+        "VerifySecUserLogin"
+    ],
+    "AIHD6": [
+        "Intellectual Property"
+    ],
+    "ITGD0": [
+        "CheckoutProduct"
+    ],
+    "PIYD7": [
+        "VerifyCustomerInfo"
+    ],
+    "TYBD8": [
+        "Intellectual Property",
+        "CheckoutProduct"
+    ]
+}

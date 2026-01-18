@@ -1,1108 +1,502 @@
 {
     "summary": {
-        "total": 1250,
-        "passed": 1180,
-        "failed": 45,
-        "skipped": 25,
-        "duration": 450000,
-        "timestamp": "2025-12-28T08:00:00Z"
-    },
-    "suites": [
-        {
-            "name": "Authentication",
-            "total": 50,
-            "passed": 48,
-            "failed": 2,
-            "duration": 12000
-        },
-        {
-            "name": "Checkout",
-            "total": 120,
-            "passed": 115,
-            "failed": 5,
-            "duration": 45000,
-            "rerun_stats": {
-                "count": 12,
-                "success_rate": 80
-            }
-        }
-    ],
-    "tests": [
-        {
-            "id": "T1001",
-            "name": "VerifyPaymentGateway_Stripe",
-            "suite": "Checkout",
-            "status": "failed",
-            "failStep": "Payment Confirmation",
-            "error": "Timeout waiting for payment callback",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 5000,
-            "rerun": 1,
-            "steps": {
-                "total": 8,
-                "passed": 7,
-                "failed": 1
-            }
-        },
-        {
-            "id": "T1002",
-            "name": "VerifyInventoryUpdate",
-            "suite": "Inventory",
-            "status": "failed",
-            "failStep": "Update Stock",
-            "error": "Database lock timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": "Deadlock found when trying to get lock; try restarting transaction",
-            "duration": 2000,
-            "rerun": 3,
-            "steps": {
-                "total": 12,
-                "passed": 10,
-                "failed": 2
-            }
-        },
-        {
-            "id": "T2001",
-            "name": "LoadUserProfile",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 100
-        },
-        {
-            "id": "T2002",
-            "name": "LoadOrderHistory",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 150
-        },
-        {
-            "id": "T2003",
-            "name": "LoadWishlist",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 120
-        },
-        {
-            "id": "T3001",
-            "name": "ClickSubmitButton",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3000
-        },
-        {
-            "id": "T3002",
-            "name": "SubmitFeedback",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3100
-        },
-        {
-            "id": "T4001",
-            "name": "ProcessRefund",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Refund Logic",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-11-01",
-            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
-            "duration": 1500
-        },
-        {
-            "id": "T4002",
-            "name": "GenerateReport",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Export PDF",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-25",
-            "appError": "OutOfMemoryError: Java heap space",
-            "duration": 45000
-        },
-        {
-            "id": "T5001",
-            "name": "LegacySync",
-            "suite": "Legacy",
-            "status": "failed",
-            "failStep": "Sync",
-            "error": "Timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-01-15",
-            "appError": null,
-            "duration": 10000,
-            "history": [
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "995",
-                    "date": "2025-12-21",
-                    "status": "failed"
-                },
-                {
-                    "build": "990",
-                    "date": "2025-12-15",
-                    "status": "passed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T1001",
-            "name": "VerifyPaymentGateway_Stripe",
-            "suite": "Checkout",
-            "status": "failed",
-            "failStep": "Payment Confirmation",
-            "error": "Timeout waiting for payment callback",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 5000,
-            "rerun": 1,
-            "steps": {
-                "total": 8,
-                "passed": 7,
-                "failed": 1
-            }
-        },
-        {
-            "id": "T1002",
-            "name": "VerifyInventoryUpdate",
-            "suite": "Inventory",
-            "status": "failed",
-            "failStep": "Update Stock",
-            "error": "Database lock timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": "Deadlock found when trying to get lock; try restarting transaction",
-            "duration": 2000,
-            "rerun": 3,
-            "steps": {
-                "total": 12,
-                "passed": 10,
-                "failed": 2
-            }
-        },
-        {
-            "id": "T2001",
-            "name": "LoadUserProfile",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 100
-        },
-        {
-            "id": "T2002",
-            "name": "LoadOrderHistory",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 150
-        },
-        {
-            "id": "T2003",
-            "name": "LoadWishlist",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 120
-        },
-        {
-            "id": "T3001",
-            "name": "ClickSubmitButton",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3000
-        },
-        {
-            "id": "T3002",
-            "name": "SubmitFeedback",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3100
-        },
-        {
-            "id": "T4001",
-            "name": "ProcessRefund",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Refund Logic",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-11-01",
-            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
-            "duration": 1500
-        },
-        {
-            "id": "T4002",
-            "name": "GenerateReport",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Export PDF",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-25",
-            "appError": "OutOfMemoryError: Java heap space",
-            "duration": 45000
-        },
-        {
-            "id": "T5001",
-            "name": "LegacySync",
-            "suite": "Legacy",
-            "status": "failed",
-            "failStep": "Sync",
-            "error": "Timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-01-15",
-            "appError": null,
-            "duration": 10000,
-            "history": [
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "995",
-                    "date": "2025-12-21",
-                    "status": "failed"
-                },
-                {
-                    "build": "990",
-                    "date": "2025-12-15",
-                    "status": "passed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T1001",
-            "name": "VerifyPaymentGateway_Stripe",
-            "suite": "Checkout",
-            "status": "failed",
-            "failStep": "Payment Confirmation",
-            "error": "Timeout waiting for payment callback",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 5000,
-            "rerun": 1,
-            "steps": {
-                "total": 8,
-                "passed": 7,
-                "failed": 1
-            }
-        },
-        {
-            "id": "T1002",
-            "name": "VerifyInventoryUpdate",
-            "suite": "Inventory",
-            "status": "failed",
-            "failStep": "Update Stock",
-            "error": "Database lock timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": "Deadlock found when trying to get lock; try restarting transaction",
-            "duration": 2000,
-            "rerun": 3,
-            "steps": {
-                "total": 12,
-                "passed": 10,
-                "failed": 2
-            }
-        },
-        {
-            "id": "T2001",
-            "name": "LoadUserProfile",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 100
-        },
-        {
-            "id": "T2002",
-            "name": "LoadOrderHistory",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 150
-        },
-        {
-            "id": "T2003",
-            "name": "LoadWishlist",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 120
-        },
-        {
-            "id": "T3001",
-            "name": "ClickSubmitButton",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3000
-        },
-        {
-            "id": "T3002",
-            "name": "SubmitFeedback",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3100
-        },
-        {
-            "id": "T4001",
-            "name": "ProcessRefund",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Refund Logic",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-11-01",
-            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
-            "duration": 1500
-        },
-        {
-            "id": "T4002",
-            "name": "GenerateReport",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Export PDF",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-25",
-            "appError": "OutOfMemoryError: Java heap space",
-            "duration": 45000
-        },
-        {
-            "id": "T5001",
-            "name": "LegacySync",
-            "suite": "Legacy",
-            "status": "failed",
-            "failStep": "Sync",
-            "error": "Timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-01-15",
-            "appError": null,
-            "duration": 10000,
-            "history": [
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "995",
-                    "date": "2025-12-21",
-                    "status": "failed"
-                },
-                {
-                    "build": "990",
-                    "date": "2025-12-15",
-                    "status": "passed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T1001",
-            "name": "VerifyPaymentGateway_Stripe",
-            "suite": "Checkout",
-            "status": "failed",
-            "failStep": "Payment Confirmation",
-            "error": "Timeout waiting for payment callback",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 5000,
-            "rerun": 1,
-            "steps": {
-                "total": 8,
-                "passed": 7,
-                "failed": 1
-            }
-        },
-        {
-            "id": "T1002",
-            "name": "VerifyInventoryUpdate",
-            "suite": "Inventory",
-            "status": "failed",
-            "failStep": "Update Stock",
-            "error": "Database lock timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": "Deadlock found when trying to get lock; try restarting transaction",
-            "duration": 2000,
-            "rerun": 3,
-            "steps": {
-                "total": 12,
-                "passed": 10,
-                "failed": 2
-            }
-        },
-        {
-            "id": "T2001",
-            "name": "LoadUserProfile",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 100
-        },
-        {
-            "id": "T2002",
-            "name": "LoadOrderHistory",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 150
-        },
-        {
-            "id": "T2003",
-            "name": "LoadWishlist",
-            "suite": "User",
-            "status": "failed",
-            "failStep": "API Call",
-            "error": "Network Error: 503 Service Unavailable",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": null,
-            "duration": 120
-        },
-        {
-            "id": "T3001",
-            "name": "ClickSubmitButton",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3000
-        },
-        {
-            "id": "T3002",
-            "name": "SubmitFeedback",
-            "suite": "Forms",
-            "status": "failed",
-            "failStep": "Click Action",
-            "error": "Element '#submit-btn' not found",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-28",
-            "appError": null,
-            "duration": 3100
-        },
-        {
-            "id": "T4001",
-            "name": "ProcessRefund",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Refund Logic",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-11-01",
-            "appError": "NullPointerException at PaymentService.processRefund(PaymentService.java:140)",
-            "duration": 1500
-        },
-        {
-            "id": "T4002",
-            "name": "GenerateReport",
-            "suite": "Admin",
-            "status": "failed",
-            "failStep": "Export PDF",
-            "error": "Internal Server Error",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-25",
-            "appError": "OutOfMemoryError: Java heap space",
-            "duration": 45000
-        },
-        {
-            "id": "T5001",
-            "name": "LegacySync",
-            "suite": "Legacy",
-            "status": "failed",
-            "failStep": "Sync",
-            "error": "Timeout",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-01-15",
-            "appError": null,
-            "duration": 10000,
-            "history": [
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "995",
-                    "date": "2025-12-21",
-                    "status": "failed"
-                },
-                {
-                    "build": "990",
-                    "date": "2025-12-15",
-                    "status": "passed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5002",
-            "name": "IE11Compatibility",
-            "suite": "Browsers",
-            "status": "failed",
-            "failStep": "Render",
-            "error": "CSS Grid not supported",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-06-01",
-            "appError": null,
-            "duration": 500,
-            "rerun": 2,
-            "steps": {
-                "total": 5,
-                "passed": 2,
-                "failed": 3
-            },
-            "history": [
-                {
-                    "build": "999",
-                    "date": "2025-12-25",
-                    "status": "failed"
-                },
-                {
-                    "build": "998",
-                    "date": "2025-12-24",
-                    "status": "failed"
-                },
-                {
-                    "build": "997",
-                    "date": "2025-12-23",
-                    "status": "failed"
-                }
-            ]
-        },
-        {
-            "id": "T5003",
-            "name": "GenerateReport",
-            "suite": "Admin",
-            "status": "passed",
-            "failStep": "",
-            "error": "",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-25",
-            "appError": "",
-            "duration": 2700000
-        },
-        {
-            "id": "T6001",
-            "name": "DataMigration_LargeDataset",
-            "suite": "Admin",
-            "status": "passed",
-            "failStep": "",
-            "error": "",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-20",
-            "appError": "",
-            "duration": 660000
-        },
-        {
-            "id": "T6002",
-            "name": "FullSystemBackup",
-            "suite": "Maintenance",
-            "status": "passed",
-            "failStep": "",
-            "error": "",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-15",
-            "appError": "",
-            "duration": 1320000
-        },
-        {
-            "id": "T6003",
-            "name": "PerformanceStressTest",
-            "suite": "Performance",
-            "status": "passed",
-            "failStep": "",
-            "error": "",
-            "lastSeen": "2025-12-28",
-            "firstSeen": "2025-12-10",
-            "appError": "",
-            "duration": 1440000
-        }
-    ],
-    "metadata": {
-        "build": "Build-1002",
+        "build": "Build-230",
         "tag": "Release-v2.5",
         "steps_rerun_data": {
             "rerun_distribution": {
-                "2": 5,
-                "1": 7
+                "2": 2,
+                "1": 3
             }
         },
         "env": "Staging",
-        "pass_percentage": 94.4
-    }
+        "date": "2026-01-16",
+        "buildNum": 230,
+        "passRate": 94.0,
+        "duration": "45m 12s",
+        "totalTests": 100,
+        "passed": 94,
+        "failed": 6,
+        "passedFlaky": 3,
+        "failedFlaky": 2,
+        "impact": {
+            "timeSaved": "15 mins",
+            "coverage": {
+                "current": 84.2,
+                "change": 1.8,
+                "direction": "up"
+            }
+        }
+    },
+    "failures": [
+        {
+            "testName": "CheckoutProduct",
+            "failType": "system failure",
+            "failCategory": "Order Management",
+            "firstFailDate": "2026-01-15",
+            "firstFailBuild": 228,
+            "rerunCount": 2,
+            "finalOutcome": "Failed",
+            "runs": [
+                {
+                    "runId": 1,
+                    "failScenario": "Standard Checkout Flow",
+                    "failStep": "Submit Payment",
+                    "systemStacktrace": "java.lang.NullPointerException: Cannot invoke 'com.payment.Gateway.process(com.order.Invoice)'\n at com.checkout.CheckoutService.submitOrder(CheckoutService.java:142)\n at com.checkout.CheckoutController.handlePost(CheckoutController.java:85)",
+                    "automationStacktrace": "org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable (tried for 10 second(s))"
+                },
+                {
+                    "runId": 2,
+                    "failScenario": "Standard Checkout Flow",
+                    "failStep": "Submit Payment",
+                    "systemStacktrace": "java.lang.NullPointerException: Cannot invoke 'com.payment.Gateway.process(com.order.Invoice)'\n at com.checkout.CheckoutService.submitOrder(CheckoutService.java:142)",
+                    "automationStacktrace": "org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable (tried for 10 second(s))"
+                },
+                {
+                    "runId": 3,
+                    "failScenario": "Standard Checkout Flow",
+                    "failStep": "Submit Payment",
+                    "systemStacktrace": "java.lang.NullPointerException: Cannot invoke 'com.payment.Gateway.process(com.order.Invoice)'\n at com.checkout.CheckoutService.submitOrder(CheckoutService.java:142)",
+                    "automationStacktrace": "org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable (tried for 10 second(s))"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyCustomerInfo",
+            "failType": "consistent failure",
+            "failCategory": "User Profile",
+            "firstFailDate": "2026-01-11",
+            "firstFailBuild": 213,
+            "rerunCount": 0,
+            "finalOutcome": "Failed",
+            "runs": [
+                {
+                    "runId": 1,
+                    "failScenario": "View Customer Details",
+                    "failStep": "Verify Profile Picture Load"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyPaymentGateway_Stripe",
+            "failType": "new failure",
+            "failCategory": "Payment Service",
+            "firstFailDate": "2026-01-15",
+            "firstFailBuild": 225,
+            "rerunCount": 1,
+            "finalOutcome": "Failed",
+            "runs": [
+                {
+                    "runId": 1,
+                    "failScenario": "Stripe Credit Card Payment",
+                    "failStep": "Authorize Transaction"
+                },
+                {
+                    "runId": 2,
+                    "failScenario": "Stripe Credit Card Payment",
+                    "failStep": "Authorize Transaction"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyInventoryUpdate",
+            "failType": "flaky failure",
+            "failCategory": "Inventory System",
+            "firstFailDate": "2026-01-14",
+            "firstFailBuild": 135,
+            "rerunCount": 2,
+            "finalOutcome": "Failed",
+            "runs": [
+                {
+                    "runId": 1,
+                    "failScenario": "Deduct Stock after Purchase",
+                    "failStep": "Check Stock Levels"
+                },
+                {
+                    "runId": 2,
+                    "failScenario": "Deduct Stock after Purchase",
+                    "failStep": "Check Stock Levels"
+                },
+                {
+                    "runId": 3,
+                    "failScenario": "Deduct Stock after Purchase",
+                    "failStep": "Check Stock Levels"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyPaymentGateway_PayPal",
+            "failType": "flaky failure",
+            "failCategory": "Payment Service",
+            "firstFailDate": "2026-01-12",
+            "firstFailBuild": 216,
+            "rerunCount": 1,
+            "finalOutcome": "Failed",
+            "runs": [
+                {
+                    "runId": 1,
+                    "failScenario": "PayPal Express Checkout",
+                    "failStep": "Redirect to PayPal",
+                    "automationStacktrace": "TimeoutError: Page did not load within 30s. Current URL: https://sandbox.paypal.com/..."
+                },
+                {
+                    "runId": 2,
+                    "failScenario": "PayPal Express Checkout",
+                    "failStep": "Redirect to PayPal"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyUserLogin",
+            "failType": "flaky failure",
+            "failCategory": "User Profile",
+            "firstFailDate": "2026-01-08",
+            "firstFailBuild": 201,
+            "rerunCount": 1,
+            "finalOutcome": "Failed",
+            "runs": [
+                {
+                    "runId": 1,
+                    "failScenario": "Login with Remember Me",
+                    "failStep": "Verify Session Cookie",
+                    "systemFailure": "AssertionError: Session cookie 'AUTH_TOKEN' not set after login."
+                },
+                {
+                    "runId": 2,
+                    "failScenario": "Login with Remember Me",
+                    "failStep": "Verify Session Cookie"
+                }
+            ]
+        }
+    ],
+    "testOutcome": [
+        {
+            "testName": "CheckoutProduct",
+            "finalStatus": "failed",
+            "runCount": 3,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "02:15"
+                },
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "02:10"
+                },
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "02:20"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyCustomerInfo",
+            "finalStatus": "failed",
+            "runCount": 1,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "01:05"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyPaymentGateway_Stripe",
+            "finalStatus": "failed",
+            "runCount": 2,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "03:40"
+                },
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "03:50"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyInventoryUpdate",
+            "finalStatus": "failed",
+            "runCount": 3,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "02:30"
+                },
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "02:25"
+                },
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "02:35"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyPaymentGateway_PayPal",
+            "finalStatus": "failed",
+            "runCount": 2,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "03:10"
+                },
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "03:15"
+                }
+            ]
+        },
+        {
+            "testName": "VerifyUserLogin",
+            "finalStatus": "failed",
+            "runCount": 2,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "00:45"
+                },
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "00:48"
+                }
+            ]
+        },
+        {
+            "testName": "Intellectual Property",
+            "finalStatus": "pass",
+            "runCount": 2,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "14:10"
+                },
+                {
+                    "scenario": {
+                        "passed": 1,
+                        "failed": 0,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 1,
+                        "failed": 0
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "14:05"
+                }
+            ]
+        },
+        {
+            "testName": "VerifySecUserLogin",
+            "finalStatus": "pass",
+            "runCount": 2,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "00:52"
+                },
+                {
+                    "scenario": {
+                        "passed": 1,
+                        "failed": 0,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 1,
+                        "failed": 0
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "00:50"
+                }
+            ]
+        },
+        {
+            "testName": "CheckUserEligibility",
+            "finalStatus": "pass",
+            "runCount": 2,
+            "runs": [
+                {
+                    "scenario": {
+                        "passed": 0,
+                        "failed": 1,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 0,
+                        "failed": 1
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "01:20"
+                },
+                {
+                    "scenario": {
+                        "passed": 1,
+                        "failed": 0,
+                        "total": 1
+                    },
+                    "steps": {
+                        "total": 1,
+                        "passed": 1,
+                        "failed": 0
+                    },
+                    "executionTime": "2025-12-28T08:00:00Z",
+                    "duration": "01:18"
+                }
+            ]
+        }
+    ]
 }

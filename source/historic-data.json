@@ -1,0 +1,387 @@
+{
+    "builds": [
+        {
+            "buildNum": 230,
+            "date": "2026-01-16",
+            "passRate": 94.0,
+            "failedStories": [
+                {
+                    "storyName": "CheckoutProduct",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyPaymentGateway_Stripe",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyInventoryUpdate",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyPaymentGateway_PayPal",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyUserLogin",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 229,
+            "date": "2026-01-16",
+            "passRate": 97.0,
+            "failedStories": [
+                {
+                    "storyName": "CheckoutProduct",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 228,
+            "date": "2026-01-16",
+            "passRate": 99.0,
+            "failedStories": [
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 227,
+            "date": "2026-01-15",
+            "passRate": 96.0,
+            "failedStories": [
+                {
+                    "storyName": "VerifyInventoryUpdate",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 226,
+            "date": "2026-01-15",
+            "passRate": 100.0,
+            "failedStories": []
+        },
+        {
+            "buildNum": 225,
+            "date": "2026-01-15",
+            "passRate": 95.0,
+            "failedStories": [
+                {
+                    "storyName": "VerifyPaymentGateway_Stripe",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 224,
+            "date": "2026-01-14",
+            "passRate": 97.52,
+            "failedStories": [
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 223,
+            "date": "2026-01-14",
+            "passRate": 98.23,
+            "failedStories": [
+                {
+                    "storyName": "VerifyInventoryUpdate",
+                    "totalRunCount": 3,
+                    "finalStatus": "Pass"
+                },
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 222,
+            "date": "2026-01-14",
+            "passRate": 93.84,
+            "failedStories": [
+                {
+                    "storyName": "VerifyInventoryUpdate",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 221,
+            "date": "2026-01-13",
+            "passRate": 96.03,
+            "failedStories": []
+        },
+        {
+            "buildNum": 220,
+            "date": "2026-01-13",
+            "passRate": 97.18,
+            "failedStories": []
+        },
+        {
+            "buildNum": 219,
+            "date": "2026-01-13",
+            "passRate": 95.52,
+            "failedStories": [
+                {
+                    "storyName": "VerifyUserLogin",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 218,
+            "date": "2026-01-12",
+            "passRate": 98.93,
+            "failedStories": [
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 217,
+            "date": "2026-01-12",
+            "passRate": 100.0,
+            "failedStories": []
+        },
+        {
+            "buildNum": 216,
+            "date": "2026-01-12",
+            "passRate": 94.24,
+            "failedStories": [
+                {
+                    "storyName": "VerifyPaymentGateway_PayPal",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 215,
+            "date": "2026-01-11",
+            "passRate": 100.0,
+            "failedStories": []
+        },
+        {
+            "buildNum": 214,
+            "date": "2026-01-11",
+            "passRate": 98.88,
+            "failedStories": [
+                {
+                    "storyName": "CheckoutProduct",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 213,
+            "date": "2026-01-11",
+            "passRate": 95.0,
+            "failedStories": [
+                {
+                    "storyName": "CheckoutProduct",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                },
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 212,
+            "date": "2026-01-10",
+            "passRate": 97.73,
+            "failedStories": [
+                {
+                    "storyName": "CheckoutProduct",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 211,
+            "date": "2026-01-10",
+            "passRate": 98.87,
+            "failedStories": [
+                {
+                    "storyName": "CheckoutProduct",
+                    "totalRunCount": 3,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 210,
+            "date": "2026-01-10",
+            "passRate": 93.58,
+            "failedStories": [
+                {
+                    "storyName": "VerifyCustomerInfo",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 209,
+            "date": "2026-01-09",
+            "passRate": 100.0,
+            "failedStories": []
+        },
+        {
+            "buildNum": 208,
+            "date": "2026-01-09",
+            "passRate": 100.0,
+            "failedStories": []
+        },
+        {
+            "buildNum": 207,
+            "date": "2026-01-09",
+            "passRate": 94.84,
+            "failedStories": [
+                {
+                    "storyName": "VerifyInventoryUpdate",
+                    "totalRunCount": 2,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 206,
+            "date": "2026-01-08",
+            "passRate": 98.1,
+            "failedStories": [
+                {
+                    "storyName": "VerifyUserLogin",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 205,
+            "date": "2026-01-08",
+            "passRate": 100.0,
+            "failedStories": []
+        },
+        {
+            "buildNum": 204,
+            "date": "2026-01-08",
+            "passRate": 95.71,
+            "failedStories": [
+                {
+                    "storyName": "VerifyPaymentGateway_Stripe",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        },
+        {
+            "buildNum": 203,
+            "date": "2026-01-07",
+            "passRate": 97.0,
+            "failedStories": []
+        },
+        {
+            "buildNum": 202,
+            "date": "2026-01-07",
+            "passRate": 98.3,
+            "failedStories": []
+        },
+        {
+            "buildNum": 201,
+            "date": "2026-01-07",
+            "passRate": 94.1,
+            "failedStories": [
+                {
+                    "storyName": "VerifyUserLogin",
+                    "totalRunCount": 1,
+                    "finalStatus": "Failed"
+                }
+            ]
+        }
+    ],
+    "storyRuntimes": [
+        {
+            "storyName": "CheckoutProduct",
+            "runtime": "02:15"
+        },
+        {
+            "storyName": "VerifyCustomerInfo",
+            "runtime": "01:05"
+        },
+        {
+            "storyName": "VerifyPaymentGateway_Stripe",
+            "runtime": "03:45"
+        },
+        {
+            "storyName": "VerifyInventoryUpdate",
+            "runtime": "02:30"
+        },
+        {
+            "storyName": "VerifyPaymentGateway_PayPal",
+            "runtime": "03:12"
+        },
+        {
+            "storyName": "VerifyUserLogin",
+            "runtime": "00:45"
+        },
+        {
+            "storyName": "Intellectual Property",
+            "runtime": "04:10"
+        },
+        {
+            "storyName": "VerifySecUserLogin",
+            "runtime": "00:52"
+        },
+        {
+            "storyName": "CheckUserEligibility",
+            "runtime": "01:20"
+        }
+    ]
+}
